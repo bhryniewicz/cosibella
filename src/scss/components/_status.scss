@@ -18,6 +18,26 @@
 
 .status__message {
   font-size: 1rem;
+  max-width: 38ch;
+}
+
+.status__title {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  color: $text-primary;
+}
+
+.status__panel--error .status__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba($color-danger, 0.12);
+  color: $color-danger;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
 .spinner {

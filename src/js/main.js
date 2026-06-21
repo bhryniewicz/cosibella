@@ -2,7 +2,7 @@
 
 import { fetchProducts } from "./api.js";
 import { renderProducts } from "./render.js";
-import { showLoading, clearStatus } from "./status.js";
+import { showLoading, showError, clearStatus } from "./status.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -22,8 +22,9 @@ async function init() {
     clearStatus(elements.status);
     renderProducts(elements.grid, allProducts);
   } catch (error) {
-    // Error-state UI is wired up in a later step.
     console.error(error);
+    elements.grid.replaceChildren();
+    showError(elements.status, error.message, init);
   }
 }
 

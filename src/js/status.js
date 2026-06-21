@@ -31,3 +31,42 @@ export function showLoading(container, message = "Ładowanie produktów…") {
   wrap.append(spinner, text);
   container.replaceChildren(wrap);
 }
+
+/**
+ * Shows an error message with an optional retry action.
+ * @param {HTMLElement} container
+ * @param {string} message
+ * @param {() => void} [onRetry]
+ */
+export function showError(container, message, onRetry) {
+  container.hidden = false;
+
+  const wrap = document.createElement("div");
+  wrap.className = "status__panel status__panel--error";
+
+  const icon = document.createElement("span");
+  icon.className = "status__icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = "!";
+
+  const heading = document.createElement("p");
+  heading.className = "status__title";
+  heading.textContent = "Coś poszło nie tak";
+
+  const text = document.createElement("p");
+  text.className = "status__message";
+  text.textContent = message;
+
+  wrap.append(icon, heading, text);
+
+  if (typeof onRetry === "function") {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn btn--primary";
+    retry.textContent = "Spróbuj ponownie";
+    retry.addEventListener("click", onRetry);
+    wrap.append(retry);
+  }
+
+  container.replaceChildren(wrap);
+}
