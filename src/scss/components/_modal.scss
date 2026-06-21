@@ -1,0 +1,162 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba($color-charcoal, 0.55);
+  backdrop-filter: blur(2px);
+  animation: modal-fade 0.18s ease;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: $bg-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-modal;
+  padding: 2rem;
+  animation: modal-rise 0.2s ease;
+
+  &__close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: $text-muted;
+
+    &:hover {
+      background: $color-pink;
+      color: $text-primary;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding-right: 2.5rem;
+  }
+
+  &__category {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: $accent-strong;
+    background: $color-pink;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    color: $text-primary;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1.25rem;
+    border-top: 1px solid $border-subtle;
+    padding-top: 1.25rem;
+
+    dt {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $text-muted;
+    }
+
+    dd {
+      font-size: 0.95rem;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+.tag {
+  font-size: 0.78rem;
+  color: $text-primary;
+  background: $color-blue;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.stock-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+
+  &--in {
+    color: $color-success;
+    background: rgba($color-success, 0.12);
+  }
+
+  &--out {
+    color: $color-danger;
+    background: rgba($color-danger, 0.12);
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal {
+    animation: none;
+  }
+}

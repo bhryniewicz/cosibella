@@ -7,6 +7,7 @@ import { getCategories, filterProducts, createCategorySelect } from "./filters.j
 import { createPriceSlider } from "./slider.js";
 import { paginate, renderPagination } from "./pagination.js";
 import { readStateFromUrl, validateState, writeStateToUrl } from "./state.js";
+import { openModal } from "./modal.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -63,6 +64,29 @@ function update() {
   renderProducts(elements.grid, pageItems);
   renderPagination(elements.pagination, page, totalPages, goToPage);
   writeStateToUrl(state, priceBounds);
+}
+
+/** Opens the detail modal for the product behind a card element. */
+function openProductDetails(card) {
+  const id = Number(card.dataset.id);
+  const product = allProducts.find((p) => p.id === id);
+  if (product) openModal(elements.modalRoot, product);
+}
+
+/** Wires click and keyboard activation of product cards (event delegation). */
+function bindGridInteractions() {
+  elements.grid.addEventListener("click", (event) => {
+    const card = event.target.closest(".product-card");
+    if (card) openProductDetails(card);
+  });
+
+  elements.grid.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target.closest(".product-card");
+    if (!card) return;
+    event.preventDefault();
+    openProductDetails(card);
+  });
 }
 
 /** Navigates to a page and scrolls the grid into view. */
@@ -127,6 +151,7 @@ async function init() {
     clearStatus(elements.status);
     computePriceBounds();
     validateState(state, getCategories(allProducts), priceBounds);
+    bindGridInteractions();
     buildFilters();
     update();
 
