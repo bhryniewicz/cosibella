@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lista produktów Cosibella — filtrowanie, paginacja i szczegóły produktu." />
+    <title>Cosibella — Lista produktów</title>
+    <link rel="stylesheet" href="dist/css/main.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container app-header__inner">
+        <h1>Cosibella — Lista produktów</h1>
+        <p class="text-muted">Przeglądaj, filtruj i sprawdzaj szczegóły produktów.</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="container">
+        <!-- Filters (category select + price slider) are injected here -->
+        <section class="filters" id="filters" aria-label="Filtry produktów"></section>
+
+        <!-- Live region announces result count / status changes -->
+        <p class="results-summary" id="results-summary" role="status" aria-live="polite"></p>
+
+        <!-- Status region: loading / error / empty states -->
+        <div class="status" id="status" aria-live="polite"></div>
+
+        <!-- Product grid -->
+        <section class="product-grid" id="product-grid" aria-label="Produkty"></section>
+
+        <!-- Pagination controls -->
+        <nav class="pagination" id="pagination" aria-label="Paginacja"></nav>
+      </div>
+    </main>
+
+    <!-- Modal root for product details -->
+    <div class="modal-root" id="modal-root"></div>
+
+    <script type="module" src="src/js/main.js"></script>
+  </body>
+</html>
