@@ -4,6 +4,7 @@ import { fetchProducts } from "./api.js";
 import { renderProducts } from "./render.js";
 import { showLoading, showError, clearStatus } from "./status.js";
 import { getCategories, filterProducts, createCategorySelect } from "./filters.js";
+import { createPriceSlider } from "./slider.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -15,6 +16,7 @@ const elements = {
 };
 
 let allProducts = [];
+let priceBounds = { min: 0, max: 0 };
 
 // Central application state. Persisted to the URL in a later step.
 const state = {
@@ -40,11 +42,33 @@ function buildFilters() {
     update();
   });
 
+  const priceField = createPriceSlider({
+    min: priceBounds.min,
+    max: priceBounds.max,
+    valueMin: state.minPrice ?? priceBounds.min,
+    valueMax: state.maxPrice ?? priceBounds.max,
+    onChange: (lo, hi) => {
+      state.minPrice = lo;
+      state.maxPrice = hi;
+      state.page = 1;
+      update();
+    },
+  });
+
   const bar = document.createElement("div");
   bar.className = "filters__bar";
-  bar.append(categoryField);
+  bar.append(categoryField, priceField);
 
   elements.filters.replaceChildren(bar);
+}
+
+/** Computes the min/max price bounds from the loaded products. */
+function computePriceBounds() {
+  const prices = allProducts.map((p) => p.price);
+  priceBounds = {
+    min: Math.floor(Math.min(...prices)),
+    max: Math.ceil(Math.max(...prices)),
+  };
 }
 
 async function init() {
@@ -52,6 +76,7 @@ async function init() {
   try {
     allProducts = await fetchProducts();
     clearStatus(elements.status);
+    computePriceBounds();
     buildFilters();
     update();
   } catch (error) {

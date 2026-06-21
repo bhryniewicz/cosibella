@@ -1,0 +1,92 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.range__output {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 0.35rem;
+}
+
+.range {
+  position: relative;
+  height: 34px;
+}
+
+.range__track,
+.range__fill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  border-radius: 2px;
+}
+
+.range__track {
+  left: 0;
+  right: 0;
+  background: $border-subtle;
+}
+
+.range__fill {
+  background: $accent-strong;
+}
+
+.range__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  // WebKit thumb
+  &::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $bg-surface;
+    border: 2px solid $accent-strong;
+    box-shadow: 0 1px 4px rgba($color-charcoal, 0.25);
+    cursor: pointer;
+  }
+
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  // Firefox thumb
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $bg-surface;
+    border: 2px solid $accent-strong;
+    box-shadow: 0 1px 4px rgba($color-charcoal, 0.25);
+    cursor: pointer;
+  }
+
+  &::-moz-range-track {
+    background: transparent;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    @include focus-ring;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    @include focus-ring;
+  }
+}
