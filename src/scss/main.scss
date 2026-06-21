@@ -1,0 +1,12 @@
+// ===== Cosibella product list — main stylesheet =====
+// Architecture: 7-1 lite (abstracts / base / layout / components)
+
+@use "abstracts/variables";
+@use "abstracts/mixins";
+
+@use "base/reset";
+@use "base/typography";
+
+@use "layout/layout";
+
+// Components are added per feature as the app grows.

@@ -1,0 +1,42 @@
+// ===== Cosibella palette =====
+// Scraped from cosibella.pl brand styling
+$color-charcoal: #1c1f20; // primary dark / text
+$color-charcoal-soft: #2c2c2c;
+$color-gold: #cec09b; // brand accent
+$color-gold-dark: #b6a878;
+$color-cream: #fdfbf4; // page background
+$color-pink: #fcf0f2; // soft surface
+$color-blue: #e3eff9; // soft surface (in stock badge)
+$color-white: #ffffff;
+$color-black: #050505;
+
+// ===== Semantic tokens =====
+$bg-page: $color-cream;
+$bg-surface: $color-white;
+$bg-muted: $color-pink;
+$text-primary: $color-charcoal;
+$text-muted: rgba($color-charcoal, 0.62);
+$accent: $color-gold;
+$accent-strong: $color-gold-dark;
+$border-subtle: rgba($color-charcoal, 0.12);
+
+$color-success: #2f7d54;
+$color-danger: #b23b3b;
+
+// ===== Typography =====
+$font-base: "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+$font-heading: "Georgia", "Times New Roman", serif;
+
+// ===== Spacing / sizing =====
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$shadow-soft: 0 6px 24px rgba($color-charcoal, 0.08);
+$shadow-modal: 0 18px 60px rgba($color-charcoal, 0.28);
+
+$container-max: 1140px;
+
+// ===== Breakpoints =====
+$bp-sm: 540px;
+$bp-md: 768px;
+$bp-lg: 1024px;
