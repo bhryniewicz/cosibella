@@ -2,6 +2,7 @@
 
 import { fetchProducts } from "./api.js";
 import { renderProducts } from "./render.js";
+import { showLoading, clearStatus } from "./status.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -15,8 +16,10 @@ const elements = {
 let allProducts = [];
 
 async function init() {
+  showLoading(elements.status);
   try {
     allProducts = await fetchProducts();
+    clearStatus(elements.status);
     renderProducts(elements.grid, allProducts);
   } catch (error) {
     // Error-state UI is wired up in a later step.

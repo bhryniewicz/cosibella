@@ -1,0 +1,42 @@
+@use "../abstracts/variables" as *;
+
+.status {
+  &[hidden] {
+    display: none;
+  }
+}
+
+.status__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: $text-muted;
+}
+
+.status__message {
+  font-size: 1rem;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba($color-charcoal, 0.12);
+  border-top-color: $accent-strong;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.6s;
+  }
+}
