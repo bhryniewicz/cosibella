@@ -1,0 +1,63 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: $accent;
+    box-shadow: 0 12px 30px rgba($color-charcoal, 0.14);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__category {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: $accent-strong;
+    background: $color-pink;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  &__id {
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+
+  &__name {
+    font-size: 1.05rem;
+    font-family: $font-base;
+    font-weight: 600;
+  }
+
+  &__price {
+    margin-top: auto;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+}

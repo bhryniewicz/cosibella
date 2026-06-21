@@ -1,6 +1,7 @@
 // Application entry point.
-// Wiring of data fetching, filtering, pagination and the detail modal
-// is added incrementally as each feature lands.
+
+import { fetchProducts } from "./api.js";
+import { renderProducts } from "./render.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -11,9 +12,16 @@ const elements = {
   modalRoot: document.getElementById("modal-root"),
 };
 
-function init() {
-  // Feature modules are bootstrapped here in later steps.
-  console.info("Cosibella product list — app initialised");
+let allProducts = [];
+
+async function init() {
+  try {
+    allProducts = await fetchProducts();
+    renderProducts(elements.grid, allProducts);
+  } catch (error) {
+    // Error-state UI is wired up in a later step.
+    console.error(error);
+  }
 }
 
 init();
