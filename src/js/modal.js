@@ -72,7 +72,11 @@ export function openModal(root, product) {
   });
 
   keydownHandler = (event) => {
-    if (event.key === "Escape") closeModal(root);
+    if (event.key === "Escape") {
+      closeModal(root);
+      return;
+    }
+    if (event.key === "Tab") trapFocus(event, dialog);
   };
   document.addEventListener("keydown", keydownHandler);
 
@@ -94,6 +98,28 @@ export function closeModal(root) {
   }
   if (previouslyFocused && typeof previouslyFocused.focus === "function") {
     previouslyFocused.focus();
+  }
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+/** Keeps Tab focus cycling inside the dialog. */
+function trapFocus(event, dialog) {
+  const focusables = dialog.querySelectorAll(FOCUSABLE);
+  if (focusables.length === 0) {
+    event.preventDefault();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
   }
 }
 

@@ -33,6 +33,8 @@ export function createPriceSlider({ min, max, valueMin, valueMax, step = 1, onCh
 
   const slider = document.createElement("div");
   slider.className = "range";
+  slider.setAttribute("role", "group");
+  slider.setAttribute("aria-labelledby", "filter-price-label");
 
   const track = document.createElement("div");
   track.className = "range__track";
