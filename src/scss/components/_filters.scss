@@ -22,14 +22,18 @@
   gap: 1.25rem;
   padding: 1.25rem;
   align-items: flex-end;
+
+  @include respond-min($bp-md) {
+    gap: 2rem;
+  }
 }
 
 .filter-field {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  min-width: 200px;
-  flex: 1 1 200px;
+  min-width: 0;
+  flex: 1 1 220px;
 
   &__label {
     font-size: 0.78rem;
