@@ -5,6 +5,7 @@ import { renderProducts } from "./render.js";
 import { showLoading, showError, showEmpty, clearStatus } from "./status.js";
 import { getCategories, filterProducts, createCategorySelect } from "./filters.js";
 import { createPriceSlider } from "./slider.js";
+import { paginate, renderPagination } from "./pagination.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -43,14 +44,27 @@ function update() {
   if (filtered.length === 0) {
     elements.grid.replaceChildren();
     elements.resultsSummary.textContent = "";
+    renderPagination(elements.pagination, 1, 1, () => {});
     showEmpty(elements.status, resetFilters);
     return;
   }
 
   clearStatus(elements.status);
+
+  const { pageItems, totalPages, page } = paginate(filtered, state.page);
+  state.page = page;
+
   elements.resultsSummary.textContent =
     `Znaleziono ${filtered.length} ${pluralizeProducts(filtered.length)}`;
-  renderProducts(elements.grid, filtered);
+  renderProducts(elements.grid, pageItems);
+  renderPagination(elements.pagination, page, totalPages, goToPage);
+}
+
+/** Navigates to a page and scrolls the grid into view. */
+function goToPage(page) {
+  state.page = page;
+  update();
+  elements.grid.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /** Polish pluralization for the word "produkt". */
