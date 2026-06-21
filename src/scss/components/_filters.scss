@@ -5,6 +5,16 @@
   margin-bottom: 1.5rem;
 }
 
+.results-summary {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: $text-muted;
+
+  &:empty {
+    display: none;
+  }
+}
+
 .filters__bar {
   @include card-surface;
   display: flex;

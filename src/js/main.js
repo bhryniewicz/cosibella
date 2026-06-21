@@ -2,7 +2,7 @@
 
 import { fetchProducts } from "./api.js";
 import { renderProducts } from "./render.js";
-import { showLoading, showError, clearStatus } from "./status.js";
+import { showLoading, showError, showEmpty, clearStatus } from "./status.js";
 import { getCategories, filterProducts, createCategorySelect } from "./filters.js";
 import { createPriceSlider } from "./slider.js";
 
@@ -26,10 +26,40 @@ const state = {
   page: 1,
 };
 
+/** Resets all filters back to their defaults and rebuilds the UI. */
+function resetFilters() {
+  state.category = "all";
+  state.minPrice = null;
+  state.maxPrice = null;
+  state.page = 1;
+  buildFilters();
+  update();
+}
+
 /** Recomputes derived data and re-renders the product grid. */
 function update() {
   const filtered = filterProducts(allProducts, state);
+
+  if (filtered.length === 0) {
+    elements.grid.replaceChildren();
+    elements.resultsSummary.textContent = "";
+    showEmpty(elements.status, resetFilters);
+    return;
+  }
+
+  clearStatus(elements.status);
+  elements.resultsSummary.textContent =
+    `Znaleziono ${filtered.length} ${pluralizeProducts(filtered.length)}`;
   renderProducts(elements.grid, filtered);
+}
+
+/** Polish pluralization for the word "produkt". */
+function pluralizeProducts(count) {
+  if (count === 1) return "produkt";
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "produkty";
+  return "produktów";
 }
 
 /** Builds the filter controls once products are available. */

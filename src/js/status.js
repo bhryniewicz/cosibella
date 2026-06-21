@@ -33,6 +33,39 @@ export function showLoading(container, message = "Ładowanie produktów…") {
 }
 
 /**
+ * Shows an "no results" message with an optional reset action.
+ * @param {HTMLElement} container
+ * @param {() => void} [onReset]
+ */
+export function showEmpty(container, onReset) {
+  container.hidden = false;
+
+  const wrap = document.createElement("div");
+  wrap.className = "status__panel status__panel--empty";
+
+  const heading = document.createElement("p");
+  heading.className = "status__title";
+  heading.textContent = "Brak produktów";
+
+  const text = document.createElement("p");
+  text.className = "status__message";
+  text.textContent = "Żaden produkt nie pasuje do wybranych filtrów. Zmień kryteria wyszukiwania.";
+
+  wrap.append(heading, text);
+
+  if (typeof onReset === "function") {
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "btn btn--ghost";
+    reset.textContent = "Wyczyść filtry";
+    reset.addEventListener("click", onReset);
+    wrap.append(reset);
+  }
+
+  container.replaceChildren(wrap);
+}
+
+/**
  * Shows an error message with an optional retry action.
  * @param {HTMLElement} container
  * @param {string} message
