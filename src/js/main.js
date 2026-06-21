@@ -6,6 +6,7 @@ import { showLoading, showError, showEmpty, clearStatus } from "./status.js";
 import { getCategories, filterProducts, createCategorySelect } from "./filters.js";
 import { createPriceSlider } from "./slider.js";
 import { paginate, renderPagination } from "./pagination.js";
+import { readStateFromUrl, validateState, writeStateToUrl } from "./state.js";
 
 const elements = {
   filters: document.getElementById("filters"),
@@ -19,13 +20,15 @@ const elements = {
 let allProducts = [];
 let priceBounds = { min: 0, max: 0 };
 
-// Central application state. Persisted to the URL in a later step.
-const state = {
+const DEFAULT_STATE = {
   category: "all",
   minPrice: null,
   maxPrice: null,
   page: 1,
 };
+
+// Central application state, initialised from the URL.
+let state = readStateFromUrl(DEFAULT_STATE);
 
 /** Resets all filters back to their defaults and rebuilds the UI. */
 function resetFilters() {
@@ -46,6 +49,7 @@ function update() {
     elements.resultsSummary.textContent = "";
     renderPagination(elements.pagination, 1, 1, () => {});
     showEmpty(elements.status, resetFilters);
+    writeStateToUrl(state, priceBounds);
     return;
   }
 
@@ -58,6 +62,7 @@ function update() {
     `Znaleziono ${filtered.length} ${pluralizeProducts(filtered.length)}`;
   renderProducts(elements.grid, pageItems);
   renderPagination(elements.pagination, page, totalPages, goToPage);
+  writeStateToUrl(state, priceBounds);
 }
 
 /** Navigates to a page and scrolls the grid into view. */
@@ -121,8 +126,17 @@ async function init() {
     allProducts = await fetchProducts();
     clearStatus(elements.status);
     computePriceBounds();
+    validateState(state, getCategories(allProducts), priceBounds);
     buildFilters();
     update();
+
+    // Keep the UI in sync when the user navigates via the browser history.
+    window.addEventListener("popstate", () => {
+      state = readStateFromUrl(DEFAULT_STATE);
+      validateState(state, getCategories(allProducts), priceBounds);
+      buildFilters();
+      update();
+    });
   } catch (error) {
     console.error(error);
     elements.grid.replaceChildren();
