@@ -1,0 +1,20 @@
+{
+  "name": "cosibella-products",
+  "version": "1.0.0",
+  "description": "Product list application built with vanilla JavaScript and SCSS",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss dist/css/main.css --no-source-map",
+    "watch:css": "sass --watch src/scss/main.scss dist/css/main.css",
+    "serve": "http-server . -p 8080 -c-1 -o",
+    "dev": "pnpm run build:css && concurrently -k -n sass,server -c magenta,cyan \"pnpm run watch:css\" \"pnpm run serve\"",
+    "build": "pnpm run build:css"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "http-server": "^14.1.1",
+    "sass": "^1.83.0"
+  },
+  "packageManager": "pnpm@10.32.1"
+}
