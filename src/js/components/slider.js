@@ -1,6 +1,6 @@
 // Custom dual-handle price range slider (no dependencies).
 
-import { formatPrice } from "./format.js";
+import { formatPrice } from "../lib/format.js";
 
 /**
  * Builds a dual-range price slider.

@@ -1,9 +1,8 @@
 // Product detail modal (pop-up) showing every field returned by the API.
+// Uses the native <dialog> element: the browser provides the focus trap,
+// Escape-to-close, background inertness and focus restoration for free.
 
-import { formatPrice } from "./format.js";
-
-let previouslyFocused = null;
-let keydownHandler = null;
+import { formatPrice } from "../lib/format.js";
 
 /**
  * Opens a modal with the full details of a product.
@@ -11,15 +10,8 @@ let keydownHandler = null;
  * @param {object} product
  */
 export function openModal(root, product) {
-  previouslyFocused = document.activeElement;
-
-  const overlay = document.createElement("div");
-  overlay.className = "modal-overlay";
-
-  const dialog = document.createElement("div");
+  const dialog = document.createElement("dialog");
   dialog.className = "modal";
-  dialog.setAttribute("role", "dialog");
-  dialog.setAttribute("aria-modal", "true");
   dialog.setAttribute("aria-labelledby", "modal-title");
 
   const closeBtn = document.createElement("button");
@@ -27,14 +19,11 @@ export function openModal(root, product) {
   closeBtn.className = "modal__close";
   closeBtn.setAttribute("aria-label", "Zamknij okno");
   closeBtn.textContent = "×";
-  closeBtn.addEventListener("click", () => closeModal(root));
+  closeBtn.addEventListener("click", () => dialog.close());
 
   const header = document.createElement("div");
   header.className = "modal__header";
-  header.append(
-    chip(product.category, "modal__category"),
-    stockBadge(product.stock),
-  );
+  header.append(stockBadge(product.stock));
 
   const title = document.createElement("h2");
   title.className = "modal__title";
@@ -53,7 +42,6 @@ export function openModal(root, product) {
   meta.className = "modal__meta";
   meta.append(metaRow("ID produktu", `#${product.id}`));
   meta.append(metaRow("Kategoria", product.category));
-  meta.append(metaRow("Dostępność", product.stock ? "Dostępny" : "Niedostępny"));
 
   if (Array.isArray(product.tags) && product.tags.length > 0) {
     const tagsWrap = document.createElement("div");
@@ -65,62 +53,22 @@ export function openModal(root, product) {
   }
 
   dialog.append(closeBtn, header, title, price, description, meta);
-  overlay.append(dialog);
 
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) closeModal(root);
+  // Light-dismiss: a click on the ::backdrop is reported against the dialog
+  // element itself, so anything inside the content has a different target.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
   });
 
-  keydownHandler = (event) => {
-    if (event.key === "Escape") {
-      closeModal(root);
-      return;
-    }
-    if (event.key === "Tab") trapFocus(event, dialog);
-  };
-  document.addEventListener("keydown", keydownHandler);
+  // The "close" event fires for every dismissal path (button, Escape, backdrop).
+  dialog.addEventListener("close", () => {
+    root.replaceChildren();
+    document.body.classList.remove("modal-open");
+  });
 
-  root.replaceChildren(overlay);
+  root.replaceChildren(dialog);
   document.body.classList.add("modal-open");
-  closeBtn.focus();
-}
-
-/**
- * Closes the modal and restores focus.
- * @param {HTMLElement} root
- */
-export function closeModal(root) {
-  root.replaceChildren();
-  document.body.classList.remove("modal-open");
-  if (keydownHandler) {
-    document.removeEventListener("keydown", keydownHandler);
-    keydownHandler = null;
-  }
-  if (previouslyFocused && typeof previouslyFocused.focus === "function") {
-    previouslyFocused.focus();
-  }
-}
-
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
-
-/** Keeps Tab focus cycling inside the dialog. */
-function trapFocus(event, dialog) {
-  const focusables = dialog.querySelectorAll(FOCUSABLE);
-  if (focusables.length === 0) {
-    event.preventDefault();
-    return;
-  }
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
+  dialog.showModal();
 }
 
 function chip(text, className) {

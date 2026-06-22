@@ -1,6 +1,6 @@
 // Renders the product grid.
 
-import { formatPrice } from "./format.js";
+import { formatPrice } from "../lib/format.js";
 
 /**
  * Creates an element with a class and text content.

@@ -37,5 +37,3 @@ export async function fetchProducts({ signal } = {}) {
 
   return data;
 }
-
-export { API_URL };

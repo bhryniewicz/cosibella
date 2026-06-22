@@ -1,13 +1,13 @@
 // Application entry point and controller.
 
-import { fetchProducts } from "./api.js";
-import { renderProducts } from "./render.js";
-import { showLoading, showError, showEmpty, clearStatus } from "./status.js";
-import { getCategories, filterProducts, createCategorySelect } from "./filters.js";
-import { createPriceSlider } from "./slider.js";
-import { paginate, renderPagination } from "./pagination.js";
-import { readStateFromUrl, validateState, writeStateToUrl } from "./state.js";
-import { openModal } from "./modal.js";
+import { fetchProducts } from "./services/api.js";
+import { renderProducts } from "./components/render.js";
+import { showLoading, showError, showEmpty, clearStatus } from "./components/status.js";
+import { getCategories, filterProducts, createCategorySelect } from "./components/filters.js";
+import { createPriceSlider } from "./components/slider.js";
+import { paginate, renderPagination } from "./components/pagination.js";
+import { readStateFromUrl, validateState, writeStateToUrl } from "./services/state.js";
+import { openModal } from "./components/modal.js";
 
 const elements = {
   filters: document.getElementById("filters"),

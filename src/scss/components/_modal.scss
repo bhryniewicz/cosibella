@@ -5,30 +5,25 @@ body.modal-open {
   overflow: hidden;
 }
 
-.modal-overlay {
+.modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  background: rgba($color-charcoal, 0.55);
-  backdrop-filter: blur(2px);
-  animation: modal-fade 0.18s ease;
-}
-
-.modal {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
+  margin: auto;
+  width: min(520px, 100% - 2rem);
   max-height: 90vh;
   overflow-y: auto;
   background: $bg-surface;
+  border: none;
   border-radius: $radius-lg;
   box-shadow: $shadow-modal;
   padding: 1.5rem;
   animation: modal-rise 0.2s ease;
+
+  &::backdrop {
+    background: rgba($color-charcoal, 0.55);
+    backdrop-filter: blur(2px);
+    animation: modal-fade 0.18s ease;
+  }
 
   @include respond-min($bp-sm) {
     padding: 2rem;
@@ -64,17 +59,6 @@ body.modal-open {
     gap: 0.5rem;
     margin-bottom: 0.75rem;
     padding-right: 2.5rem;
-  }
-
-  &__category {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    color: $accent-strong;
-    background: $color-pink;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
   }
 
   &__title {
@@ -159,8 +143,8 @@ body.modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .modal-overlay,
-  .modal {
+  .modal,
+  .modal::backdrop {
     animation: none;
   }
 }
